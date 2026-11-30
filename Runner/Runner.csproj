@@ -9,6 +9,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\AoC2015\AoC2015.csproj" />
+    <ProjectReference Include="..\AoC2016\AoC2016.csproj" />
   </ItemGroup>
 
 </Project>
