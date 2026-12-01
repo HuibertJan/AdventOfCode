@@ -7,8 +7,8 @@ Run all benchmarks with `dotnet run -c Release --project .\Benchmark\Benchmark.c
 
 | Method    | Mean     | Error     | StdDev    | Gen0   | Allocated |
 |---------- |---------:|----------:|----------:|-------:|----------:|
-| Day1Part1 | 3.170 us | 0.0059 us | 0.0055 us | 0.0076 |      40 B |
-| Day1Part2 | 3.784 us | 0.0108 us | 0.0095 us | 0.0076 |      40 B |
+| Day1Part1 | 3.052 us | 0.0123 us | 0.0096 us | 0.0076 |      40 B |
+| Day1Part2 | 3.602 us | 0.0159 us | 0.0148 us | 0.0076 |      40 B |
 
 
 # 2015

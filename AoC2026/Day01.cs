@@ -8,8 +8,8 @@ public partial class Day01 : DayBase
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private static void Count(ReadOnlySpan<char> input, Span<int> numbers)
     {
-        // Every line is exactly 3 digits followed by "\r\n" or "\n".
-        var stride = input[3] == '\r' ? 5 : 4;
+        // Every line is exactly 3 digits followed "\n" or EOF.
+        const int stride = 4;
         while (input.Length >= stride)
         {
             numbers[input[0] * 100 + input[1] * 10 + input[2] - '0' * 111]++;
@@ -22,7 +22,6 @@ public partial class Day01 : DayBase
 
     public override string Part1()
     {
-        // numbers all have 3 digits.
         Span<int> numbers = stackalloc int[1000];
         Count(Input, numbers);
 
@@ -54,7 +53,6 @@ public partial class Day01 : DayBase
 
     public override string Part2()
     {
-        // numbers all have 3 digits.
         Span<int> numbers = stackalloc int[1000];
         Count(Input, numbers);
 
