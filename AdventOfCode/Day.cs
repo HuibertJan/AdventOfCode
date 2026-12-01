@@ -1,6 +1,6 @@
 ﻿namespace AdventOfCode;
 
-public class Day : DayBase
+public partial class Day : DayBase
 {
     public override string Part1()
     {
@@ -11,6 +11,4 @@ public class Day : DayBase
     {
         throw new NotImplementedException();
     }
-
-    public override string Input => @"";
 }

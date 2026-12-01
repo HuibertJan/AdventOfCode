@@ -2,7 +2,7 @@ using AdventOfCode;
 
 namespace AoC2015;
 
-public class Day21 : DayBase
+public partial class Day21 : DayBase
 {
     private record Item(int Cost, int Damage, int Armor);
 
@@ -72,8 +72,4 @@ public class Day21 : DayBase
         var boss = ParseBoss();
         return Loadouts().Where(l => !PlayerWins(l, boss)).Max(l => l.Cost).ToString();
     }
-
-    public override string Input => @"Hit Points: 104
-Damage: 8
-Armor: 1";
 }

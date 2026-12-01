@@ -2,7 +2,7 @@ using AdventOfCode;
 
 namespace AoC2015;
 
-public class Day22 : DayBase
+public partial class Day22 : DayBase
 {
     private readonly record struct State(int PlayerHp, int Mana, int BossHp, int Shield, int Poison, int Recharge, int Spent);
 
@@ -104,7 +104,4 @@ public class Day22 : DayBase
     }
 
     public override string Part2() => Solve(true).ToString();
-
-    public override string Input => @"Hit Points: 55
-Damage: 8";
 }

@@ -2,7 +2,7 @@ using AdventOfCode;
 
 namespace AoC2015;
 
-public class Day10 : DayBase
+public partial class Day10 : DayBase
 {
     public override string Part1()
     {
@@ -136,6 +136,4 @@ public class Day10 : DayBase
     {
         return LookAndSayLength(50).ToString();
     }
-
-    public override string Input => @"1321131112";
 }

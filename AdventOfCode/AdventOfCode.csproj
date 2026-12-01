@@ -8,9 +8,11 @@
 
   <ItemGroup>
     <Compile Remove="Day.cs" />
+    <Compile Remove="Day_input.cs" />
   </ItemGroup>
 
   <ItemGroup>
+    <None Include="Day_input.cs" />
     <None Include="Day.cs" />
   </ItemGroup>
 

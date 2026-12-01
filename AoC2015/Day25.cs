@@ -2,7 +2,7 @@ using AdventOfCode;
 
 namespace AoC2015;
 
-public class Day25 : DayBase
+public partial class Day25 : DayBase
 {
     public override string Part1()
     {
@@ -24,6 +24,4 @@ public class Day25 : DayBase
     {
         throw new NotImplementedException();
     }
-
-    public override string Input => @"To continue, please consult the code grid in the manual.  Enter the code at row 2981, column 3075.";
 }

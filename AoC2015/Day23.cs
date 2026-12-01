@@ -2,7 +2,7 @@ using AdventOfCode;
 
 namespace AoC2015;
 
-public class Day23 : DayBase
+public partial class Day23 : DayBase
 {
     public override string Part1() => Run(0).ToString();
 
@@ -35,54 +35,4 @@ public class Day23 : DayBase
     }
 
     public override string Part2() => Run(1).ToString();
-
-    public override string Input => @"jio a, +19
-inc a
-tpl a
-inc a
-tpl a
-inc a
-tpl a
-tpl a
-inc a
-inc a
-tpl a
-tpl a
-inc a
-inc a
-tpl a
-inc a
-inc a
-tpl a
-jmp +23
-tpl a
-tpl a
-inc a
-inc a
-tpl a
-inc a
-inc a
-tpl a
-inc a
-tpl a
-inc a
-tpl a
-inc a
-tpl a
-inc a
-inc a
-tpl a
-inc a
-inc a
-tpl a
-tpl a
-inc a
-jio a, +8
-inc b
-jie a, +4
-tpl a
-inc a
-jmp +2
-hlf a
-jmp -7";
 }

@@ -2,7 +2,7 @@ using AdventOfCode;
 
 namespace AoC2015;
 
-public class Day11 : DayBase
+public partial class Day11 : DayBase
 {
     public override string Part1()
     {
@@ -85,6 +85,4 @@ public class Day11 : DayBase
     {
         return NextPassword(NextPassword(Input));
     }
-
-    public override string Input => @"hxbxwxba";
 }

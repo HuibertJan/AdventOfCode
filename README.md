@@ -3,6 +3,15 @@ Benchmarks run on an Intel's 4790K from 2014.
 Run all projects with `dotnet run -c Release --project .\Runner\Runner.csproj`
 Run all benchmarks with `dotnet run -c Release --project .\Benchmark\Benchmark.csproj`
 
+# 2026
+
+| Method    | Mean     | Error     | StdDev    | Gen0   | Allocated |
+|---------- |---------:|----------:|----------:|-------:|----------:|
+| Day1Part1 | 3.167 us | 0.0107 us | 0.0090 us | 0.0076 |      40 B |
+| Day1Part2 | 3.785 us | 0.0133 us | 0.0118 us | 0.0076 |      40 B |
+
+
+# 2015
 
 | Method     | Mean             | Error         | StdDev        | Median           | Gen0      | Gen1      | Gen2      | Allocated  |
 |----------- |-----------------:|--------------:|--------------:|-----------------:|----------:|----------:|----------:|-----------:|

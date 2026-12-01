@@ -3,6 +3,9 @@
 ##
 ## Get latest from `dotnet new gitignore`
 
+# ignore input files
+*_input.cs
+
 # dotenv files
 .env
 

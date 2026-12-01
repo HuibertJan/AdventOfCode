@@ -3,7 +3,7 @@ using System.Numerics;
 
 namespace AoC2015;
 
-public class Day20 : DayBase
+public partial class Day20 : DayBase
 {
     public override string Part1()
     {
@@ -106,6 +106,4 @@ public class Day20 : DayBase
 
         throw new InvalidOperationException("No house found.");
     }
-
-    public override string Input => @"33100000";
 }

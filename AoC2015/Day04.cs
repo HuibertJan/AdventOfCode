@@ -8,7 +8,7 @@ using System.Text;
 
 namespace AoC2015;
 
-public class Day04 : DayBase
+public partial class Day04 : DayBase
 {
     // The first three hash bytes are the low three bytes of the first (little-endian) MD5 word.
     public override string Part1() => FindLowestNumber(0x00F0FFFF).ToString();
@@ -400,6 +400,4 @@ public class Day04 : DayBase
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private static Vector256<uint> RotateLeft(Vector256<uint> x, int s) =>
         Vector256.ShiftLeft(x, s) | Vector256.ShiftRightLogical(x, 32 - s);
-
-    public override string Input => @"yzbqklnj";
 }
