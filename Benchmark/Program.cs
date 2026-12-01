@@ -1,5 +1,4 @@
-﻿using AoC2015;
-using BenchmarkDotNet.Attributes;
+﻿using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Running;
 
 namespace Benchmark;
@@ -8,38 +7,48 @@ internal class Program
 {
     static void Main(string[] args)
     {
-        BenchmarkRunner.Run<DoBenchmarks>(args: args);
+        //BenchmarkRunner.Run<Benchmarks2015>(args: args);
+        BenchmarkRunner.Run<Benchmarks2026>(args: args);
     }
 }
 
 [MemoryDiagnoser]
-public class DoBenchmarks
+public class Benchmarks2026
 {
-    private Day01 _day01 = new();
-    private Day02 _day02 = new();
-    private Day03 _day03 = new();
-    private Day04 _day04 = new();
-    private Day05 _day05 = new();
-    private Day06 _day06 = new();
-    private Day07 _day07 = new();
-    private Day08 _day08 = new();
-    private Day09 _day09 = new();
-    private Day10 _day10 = new();
-    private Day11 _day11 = new();
-    private Day12 _day12 = new();
-    private Day13 _day13 = new();
-    private Day14 _day14 = new();
-    private Day15 _day15 = new();
-    private Day16 _day16 = new();
-    private Day17 _day17 = new();
-    private Day18 _day18 = new();
-    private Day19 _day19 = new();
-    private Day20 _day20 = new();
-    private Day21 _day21 = new();
-    private Day22 _day22 = new();
-    private Day23 _day23 = new();
-    private Day24 _day24 = new();
-    private Day25 _day25 = new();
+    private readonly AoC2026.Day01 _day01 = new();
+    [Benchmark] public string Day1Part1() => _day01.Part1();
+    [Benchmark] public string Day1Part2() => _day01.Part2();
+}
+
+
+[MemoryDiagnoser]
+public class Benchmarks2015
+{
+    private readonly AoC2015.Day01 _day01 = new();
+    private readonly AoC2015.Day02 _day02 = new();
+    private readonly AoC2015.Day03 _day03 = new();
+    private readonly AoC2015.Day04 _day04 = new();
+    private readonly AoC2015.Day05 _day05 = new();
+    private readonly AoC2015.Day06 _day06 = new();
+    private readonly AoC2015.Day07 _day07 = new();
+    private readonly AoC2015.Day08 _day08 = new();
+    private readonly AoC2015.Day09 _day09 = new();
+    private readonly AoC2015.Day10 _day10 = new();
+    private readonly AoC2015.Day11 _day11 = new();
+    private readonly AoC2015.Day12 _day12 = new();
+    private readonly AoC2015.Day13 _day13 = new();
+    private readonly AoC2015.Day14 _day14 = new();
+    private readonly AoC2015.Day15 _day15 = new();
+    private readonly AoC2015.Day16 _day16 = new();
+    private readonly AoC2015.Day17 _day17 = new();
+    private readonly AoC2015.Day18 _day18 = new();
+    private readonly AoC2015.Day19 _day19 = new();
+    private readonly AoC2015.Day20 _day20 = new();
+    private readonly AoC2015.Day21 _day21 = new();
+    private readonly AoC2015.Day22 _day22 = new();
+    private readonly AoC2015.Day23 _day23 = new();
+    private readonly AoC2015.Day24 _day24 = new();
+    private readonly AoC2015.Day25 _day25 = new();
 
     [Benchmark] public string Day1Part1() => _day01.Part1();
     [Benchmark] public string Day1Part2() => _day01.Part2();

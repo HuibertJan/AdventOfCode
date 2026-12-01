@@ -2,6 +2,7 @@
   <Project Path="AdventOfCode/AdventOfCode.csproj" />
   <Project Path="AoC2015/AoC2015.csproj" />
   <Project Path="AoC2016/AoC2016.csproj" Id="6cb69697-9e26-4e70-855b-050fddd4315c" />
+  <Project Path="AoC2026/AoC2026.csproj" Id="bfaad97c-4689-4d79-a5b1-297b39875d86" />
   <Project Path="Benchmark/Benchmark.csproj" Id="4a61d0d0-a16e-4c4c-8b24-b33efa7b0d14" />
   <Project Path="Runner/Runner.csproj" />
 </Solution>
