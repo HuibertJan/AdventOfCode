@@ -35,24 +35,12 @@ public partial class Day02 : DayBase
 
     public override string Part2()
     {
-        Span<int> counts = stackalloc int[127];
-        foreach (var c in Input)
-            counts[c]++;
+        var input = Input.AsSpan();
+        var count = input.Length * 6;
 
-        var count = Input.Length * 6;
-
-        if (counts['r'] > 0)
-            count--;
-        if (counts['v'] > 0)
-            count--;
-        if (counts['b'] > 0)
-            count--;
-        if (counts['g'] > 0)
-            count--;
-        if (counts['y'] > 0)
-            count--;
-        if (counts['o'] > 0)
-            count--;
+        foreach (var c in pattern)
+            if (input.Contains(c))
+                count--;
 
         return count.ToString();
     }
