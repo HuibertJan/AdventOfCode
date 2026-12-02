@@ -62,7 +62,7 @@ public partial class Day01 : DayBase
 
         for (int i = 100; i < numbers.Length; i++)
         {
-            if (numbers[i] == 0)
+            if (numbers[i] == 0 || numbers[i] > third.Item1)
                 continue;
 
             if (numbers[i] < first.Item1)
@@ -76,7 +76,7 @@ public partial class Day01 : DayBase
                 third = second;
                 second = (numbers[i], i);
             }
-            else if (numbers[i] < third.Item1)
+            else
             {
                 third = (numbers[i], i);
             }
