@@ -28,7 +28,7 @@ internal static class Program
             }
             catch (Exception exception)
             {
-                Console.WriteLine($"{dayType.FullName}: Could not create instance: {exception.GetBaseException().Message}");
+                Console.WriteLine($"{dayType.FullName}: Could not create instance: {exception.GetBaseException()}");
                 continue;
             }
         }
@@ -57,7 +57,7 @@ internal static class Program
         }
         catch (Exception exception)
         {
-            output = $"ERROR ({exception.GetType().Name}): {exception.Message}";
+            output = $"ERROR ({exception.GetType().Name}): {exception.ToString()}";
         }
         finally
         {
