@@ -39,61 +39,20 @@ public partial class Day02 : DayBase
         foreach (var c in Input)
             counts[c]++;
 
-        var count = 0;
+        var count = Input.Length * 6;
 
         if (counts['r'] > 0)
-            count += (counts['r']) * 6;
-
-        var distanceNextAvailable = 5;
+            count--;
         if (counts['v'] > 0)
-        {
-            count += distanceNextAvailable;
-            count += (counts['v'] - 1) * 6;
-        }
-        else
-        {
-            distanceNextAvailable--;
-        }
+            count--;
         if (counts['b'] > 0)
-        {
-            count += distanceNextAvailable;
-            count += (counts['b'] - 1) * 6;
-            distanceNextAvailable = 5;
-        }
-        else
-        {
-            distanceNextAvailable--;
-        }
+            count--;
         if (counts['g'] > 0)
-        {
-            count += distanceNextAvailable;
-            count += (counts['g'] - 1) * 6;
-            distanceNextAvailable = 5;
-        }
-        else
-        {
-            distanceNextAvailable--;
-        }
+            count--;
         if (counts['y'] > 0)
-        {
-            count += distanceNextAvailable;
-            count += (counts['y'] - 1) * 6;
-            distanceNextAvailable = 5;
-        }
-        else
-        {
-            distanceNextAvailable--;
-        }
+            count--;
         if (counts['o'] > 0)
-        {
-            count += distanceNextAvailable;
-            count += (counts['o'] - 1) * 6;
-            distanceNextAvailable = 5;
-        }
-        else
-        {
-            distanceNextAvailable--;
-        }
+            count--;
 
         return count.ToString();
     }
