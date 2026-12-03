@@ -44,21 +44,27 @@ public partial class Day03 : DayBase
     {
         var count = 0;
         var input = Input;
-        var map = ReadLines(input).ToArray();
-        for (int i = 0; i < map.Length-1;i++)
-        {
-            for (int j = 0; j < map[0].Length-1;j++)
-            {
-                if (map[i][j] != '#') continue;
+        var span = input.AsSpan();
+        var newline = span.IndexOf('\n');
+        var cols = newline > 0 && span[newline - 1] == '\r' ? newline - 1 : newline;
+        var stride = newline + 1;
+        if (newline < 0) { cols = span.Length; stride = cols + 1; }
+        // Works with or without a trailing newline.
+        var rows = (span.Length + stride - cols) / stride;
 
-                var toBottom = map.Length - i;
-                var toRight = map[0].Length - j;
+        for (int i = 0; i < rows - 1; i++)
+        {
+            var line = span.Slice(i * stride, cols);
+            for (int j = line.IndexOf('#'); j >= 0 && j < cols - 1; j = NextHash(line, j))
+            {
+                var toBottom = rows - i;
+                var toRight = cols - j;
                 var toSearch = Math.Min(toBottom, toRight);
-                for (int k = 1; k < toSearch; k++)
+                var candidates = line.Slice(j + 1, toSearch - 1);
+                for (int k = candidates.IndexOf('#') + 1; k > 0; k = NextHash(candidates, k - 1) + 1)
                 {
-                    if (map[i][j + k] == '#'
-                        && map[i + k][j] == '#'
-                        && map[i + k][j + k] == '#')
+                    if (span[(i + k) * stride + j] == '#'
+                        && span[(i + k) * stride + j + k] == '#')
                     {
                         count++;
                     }
@@ -67,45 +73,84 @@ public partial class Day03 : DayBase
         }
 
         return count.ToString();
+
+        static int NextHash(ReadOnlySpan<char> s, int from)
+        {
+            var next = s[(from + 1)..].IndexOf('#');
+            return next < 0 ? -1 : from + 1 + next;
+        }
     }
 
     public override string Part2()
     {
         var count = 0;
         var input = Input;
-        var map = ReadLines(input).ToArray();
-        var positions = new List<(int X, int Y)>(2_000);
-        for (int i = 0; i < map.Length; i++)
+        var span = input.AsSpan();
+        var newline = span.IndexOf('\n');
+        var cols = newline > 0 && span[newline - 1] == '\r' ? newline - 1 : newline;
+        var stride = newline + 1;
+        if (newline < 0) { cols = span.Length; stride = cols + 1; }
+        // Works with or without a trailing newline.
+        var rows = (span.Length + stride - cols) / stride;
+
+        // Flat list of '#' columns in row-major order, rowStart[r]..rowStart[r+1] is row r.
+        Span<int> rowStart = rows + 1 <= 512 ? stackalloc int[rows + 1] : new int[rows + 1];
+        var positionCols = new List<int>(2_048);
+        for (int r = 0; r < rows; r++)
         {
-            for (int j = 0; j < map[0].Length; j++)
+            rowStart[r] = positionCols.Count;
+            var line = span.Slice(r * stride, cols);
+            for (int c = line.IndexOf('#'); c >= 0; )
             {
-                if (map[i][j] == '#')
-                    positions.Add((i, j));
+                positionCols.Add(c);
+                var next = line[(c + 1)..].IndexOf('#');
+                c = next < 0 ? -1 : c + 1 + next;
+            }
+        }
+        rowStart[rows] = positionCols.Count;
+        var posCols = System.Runtime.InteropServices.CollectionsMarshal.AsSpan(positionCols);
+
+        // nextIdx[r * (cols + 1) + c] = index of first '#' in row r with column >= c.
+        var tableSize = rows * (cols + 1);
+        Span<int> nextIdx = tableSize <= 20_000 ? stackalloc int[tableSize] : new int[tableSize];
+        for (int r = 0; r < rows; r++)
+        {
+            var baseIdx = r * (cols + 1);
+            var k = rowStart[r + 1];
+            nextIdx[baseIdx + cols] = k;
+            for (int c = cols - 1; c >= 0; c--)
+            {
+                if (k > rowStart[r] && posCols[k - 1] == c) k--;
+                nextIdx[baseIdx + c] = k;
             }
         }
 
-        for (int i = 0; i < positions.Count; i++)
+        for (int x = 0; x < rows; x++)
         {
-            for (int j = i + 1; j < positions.Count; j++)
+            for (int p = rowStart[x]; p < rowStart[x + 1]; p++)
             {
-                var (x, y) = positions[i];
-                var (x2, y2) = positions[j];
-                if (x2 < x || y2 <= y) continue;
-
-                var ydiff = y2 - y;
-                var xdiff = x2 - x;
-
-                var a = x2 + ydiff;
-                if (a >= map.Length) continue;
-                var b = y2 - xdiff;
-                if (b < 0 || b >= map[0].Length) continue;
-                var c = x + ydiff;
-                if (c >= map.Length) continue;
-                var d = y - xdiff;
-                if (d < 0 || d >= map[0].Length) continue;
-                if (map[a][b] == '#' && map[c][d] == '#')
+                var y = posCols[p];
+                // d = y - xdiff >= 0  =>  x2 <= x + y
+                var maxX2 = Math.Min(x + y, rows - 1);
+                for (int x2 = x; x2 <= maxX2; x2++)
                 {
-                    count++;
+                    var xdiff = x2 - x;
+                    // y2 > y, b = y2 - xdiff >= 0, a = x2 + (y2 - y) < rows
+                    var minY2 = Math.Max(y + 1, xdiff);
+                    if (minY2 >= cols) continue;
+                    var maxY2 = y + (rows - 1 - x2);
+                    var end = rowStart[x2 + 1];
+                    for (int k = nextIdx[x2 * (cols + 1) + minY2]; k < end; k++)
+                    {
+                        var y2 = posCols[k];
+                        if (y2 > maxY2) break;
+                        var ydiff = y2 - y;
+                        if (span[(x + ydiff) * stride + (y - xdiff)] == '#'
+                            && span[(x2 + ydiff) * stride + (y2 - xdiff)] == '#')
+                        {
+                            count++;
+                        }
+                    }
                 }
             }
         }
