@@ -17,10 +17,13 @@ public class Benchmarks2026
 {
     private readonly AoC2026.Day01 _day01 = new();
     private readonly AoC2026.Day02 _day02 = new();
+    private readonly AoC2026.Day03 _day03 = new();
     [Benchmark] public string Day1Part1() => _day01.Part1();
     [Benchmark] public string Day1Part2() => _day01.Part2();
     [Benchmark] public string Day2Part1() => _day02.Part1();
     [Benchmark] public string Day2Part2() => _day02.Part2();
+    [Benchmark] public string Day3Part1() => _day03.Part1();
+    [Benchmark] public string Day3Part2() => _day03.Part2();
 }
 
 
