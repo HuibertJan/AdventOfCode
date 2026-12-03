@@ -5,10 +5,14 @@ Run all benchmarks with `dotnet run -c Release --project .\Benchmark\Benchmark.c
 
 # 2026
 
-| Method    | Mean     | Error     | StdDev    | Gen0   | Allocated |
-|---------- |---------:|----------:|----------:|-------:|----------:|
-| Day1Part1 | 3.052 us | 0.0123 us | 0.0096 us | 0.0076 |      40 B |
-| Day1Part2 | 3.602 us | 0.0159 us | 0.0148 us | 0.0076 |      40 B |
+| Method    | Mean            | Error         | StdDev        | Gen0    | Gen1   | Allocated |
+|---------- |----------------:|--------------:|--------------:|--------:|-------:|----------:|
+| Day1Part1 |     3,286.74 ns |     63.510 ns |     62.376 ns |  0.0076 |      - |      40 B |
+| Day1Part2 |     3,307.67 ns |     46.796 ns |     43.773 ns |  0.0076 |      - |      40 B |
+| Day2Part1 |       724.83 ns |      5.340 ns |      4.995 ns |  0.0076 |      - |      32 B |
+| Day2Part2 |        43.05 ns |      0.286 ns |      0.239 ns |  0.0076 |      - |      32 B |
+| Day3Part1 |   153,594.29 ns |    493.357 ns |    411.976 ns | 10.4980 | 0.2441 |   44136 B |
+| Day3Part2 | 4,733,085.04 ns | 15,141.113 ns | 12,643.515 ns |  7.8125 |      - |   60192 B |
 
 
 # 2015
