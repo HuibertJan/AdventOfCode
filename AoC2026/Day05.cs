@@ -4,8 +4,6 @@ namespace AoC2026;
 
 public partial class Day05 : DayBase
 {
-    const string Test = "[9] [*9] [/2] [1->9] [oct] [bksp]";
-
     public override string Part1()
     {
         return SumReachable(Input, presses: 3).ToString();
