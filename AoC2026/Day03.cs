@@ -4,42 +4,6 @@ namespace AoC2026;
 
 public partial class Day03 : DayBase
 {
-    const string Test = @".#...
-....#
-.....
-#....
-...#.";
-
-    const string Test2 = @"..#..
-.....
-#...#
-.....
-..#..";
-
-    const string Test3 = @"..#....
-....#..
-.#....#
-...#...
-#....#.
-..#....
-....#..";
-
-    const string Test4 = @"#..#..#
-.......
-.......
-#..#..#
-.......
-.......
-#..#..#";
-
-    const string Test5 = @"#######
-#######
-#######
-#######
-#######
-#######
-#######";
-
     public override string Part1()
     {
         var count = 0;
