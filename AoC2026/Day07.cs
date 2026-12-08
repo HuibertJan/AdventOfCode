@@ -186,8 +186,8 @@ public partial class Day07 : DayBase
     // chain of single steps gets there. So treat every instruction as a linear
     // equation over the locations it names and solve them together:
     //
-    //   N is at x,y          N         = x,y
-    //   N is dx,dy from A    N - A     = dx,dy
+    //   N is at x,y        N = x,y
+    //   N is dx,dy from A  N - A = dx,dy
     //   N is between A and B 2N - A - B = 0,0
     //
     // Both coordinates share the same coefficients, so one elimination carries
