@@ -18,12 +18,27 @@ public class Benchmarks2026
     private readonly AoC2026.Day01 _day01 = new();
     private readonly AoC2026.Day02 _day02 = new();
     private readonly AoC2026.Day03 _day03 = new();
+    private readonly AoC2026.Day04 _day04 = new();
+    private readonly AoC2026.Day05 _day05 = new();
+    private readonly AoC2026.Day06 _day06 = new();
+    private readonly AoC2026.Day07 _day07 = new();
+    private readonly AoC2026.Day08 _day08 = new();
     [Benchmark] public string Day1Part1() => _day01.Part1();
     [Benchmark] public string Day1Part2() => _day01.Part2();
     [Benchmark] public string Day2Part1() => _day02.Part1();
     [Benchmark] public string Day2Part2() => _day02.Part2();
     [Benchmark] public string Day3Part1() => _day03.Part1();
     [Benchmark] public string Day3Part2() => _day03.Part2();
+    [Benchmark] public string Day4Part1() => _day04.Part1();
+    [Benchmark] public string Day4Part2() => _day04.Part2();
+    [Benchmark] public string Day5Part1() => _day05.Part1();
+    [Benchmark] public string Day5Part2() => _day05.Part2();
+    [Benchmark] public string Day6Part1() => _day06.Part1();
+    [Benchmark] public string Day6Part2() => _day06.Part2();
+    [Benchmark] public string Day7Part1() => _day07.Part1();
+    [Benchmark] public string Day7Part2() => _day07.Part2();
+    [Benchmark] public string Day8Part1() => _day08.Part1();
+    [Benchmark] public string Day8Part2() => _day08.Part2();
 }
 
 
