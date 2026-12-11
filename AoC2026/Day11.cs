@@ -1,4 +1,5 @@
 ﻿using AdventOfCode;
+using System.Buffers;
 
 namespace AoC2026;
 
@@ -102,78 +103,111 @@ public partial class Day11 : DayBase
                 $"Unknown condition {Condition}")
         };
 
-        public void AddPredecessors(Range output, List<Range> result)
+        public void AddPredecessors(
+            ReadOnlySpan<Range> outputs,
+            Span<Range> skipped,
+            Span<Range> executed,
+            out int skippedCount,
+            out int executedCount)
         {
-            if (Condition is null)
+            int s = 0, e = 0;
+
+            switch (Condition)
             {
-                result.Add(Reverse(output));
-                return;
+                case null:
+                    foreach (var output in outputs)
+                        executed[e++] = Reverse(output);
+                    break;
+
+                case '<':
+                    // Skipped: acc >= Threshold. Executed: the input must be < Threshold.
+                    var below = Threshold - 1;
+                    var canExecute = Threshold != long.MinValue;
+                    foreach (var output in outputs)
+                    {
+                        if (output.Max >= Threshold)
+                            skipped[s++] = new Range(Math.Max(output.Min, Threshold), output.Max);
+
+                        if (!canExecute) continue;
+                        var input = Reverse(output);
+                        if (input.Min <= below)
+                            executed[e++] = new Range(input.Min, Math.Min(input.Max, below));
+                    }
+                    break;
+
+                case '>':
+                    // Skipped: acc <= Threshold. Executed: the input must be > Threshold.
+                    var above = Threshold + 1;
+                    var canExecuteAbove = Threshold != long.MaxValue;
+                    foreach (var output in outputs)
+                    {
+                        if (output.Min <= Threshold)
+                            skipped[s++] = new Range(output.Min, Math.Min(output.Max, Threshold));
+
+                        if (!canExecuteAbove) continue;
+                        var input = Reverse(output);
+                        if (input.Max >= above)
+                            executed[e++] = new Range(Math.Max(input.Min, above), input.Max);
+                    }
+                    break;
             }
 
-            // Skipped instruction: condition must be false.
-            if (Condition == '<')
-                AddClipped(result, output, min: Threshold);
-
-            if (Condition == '>')
-                AddClipped(result, output, max: Threshold);
-
-            // Executed instruction: condition must be true.
-            var input = Reverse(output);
-
-            if (Condition == '<' && Threshold != long.MinValue)
-                AddClipped(result, input, max: Threshold - 1);
-
-            if (Condition == '>' && Threshold != long.MaxValue)
-                AddClipped(result, input, min: Threshold + 1);
+            skippedCount = s;
+            executedCount = e;
         }
 
         private Range Reverse(Range output) =>
             SubtractFromOperand
                 ? new Range(Operand - output.Max, Operand - output.Min)
                 : new Range(output.Min - Operand, output.Max - Operand);
-
-        private static void AddClipped(
-            List<Range> result,
-            Range range,
-            long? min = null,
-            long? max = null)
-        {
-            var lower = min is { } lo ? Math.Max(range.Min, lo) : range.Min;
-            var upper = max is { } hi ? Math.Min(range.Max, hi) : range.Max;
-
-            if (lower <= upper)
-                result.Add(new Range(lower, upper));
-        }
     }
 
-    private static List<Range> Merge(List<Range> ranges)
+    // Linear time: no sort needed, because both runs are already ordered.
+    private static int MergeRuns(
+        ReadOnlySpan<Range> first,
+        ReadOnlySpan<Range> second,
+        bool secondDescending,
+        Span<Range> destination)
     {
-        if (ranges.Count == 0)
-            return ranges;
+        int i = 0, j = 0, count = 0;
 
-        ranges.Sort((a, b) => a.Min.CompareTo(b.Min));
-
-        var result = new List<Range>();
-        var current = ranges[0];
-
-        foreach (var next in ranges.Skip(1))
+        while (i < first.Length || j < second.Length)
         {
-            if (next.Min <= current.Max ||
-                (current.Max != long.MaxValue && next.Min == current.Max + 1))
+            Range next;
+            if (j == second.Length)
             {
-                current = new Range(
-                    current.Min,
-                    Math.Max(current.Max, next.Max));
+                next = first[i++];
             }
             else
             {
-                result.Add(current);
-                current = next;
+                var candidate = secondDescending ? second[second.Length - 1 - j] : second[j];
+                if (i < first.Length && first[i].Min <= candidate.Min)
+                {
+                    next = first[i++];
+                }
+                else
+                {
+                    next = candidate;
+                    j++;
+                }
             }
+
+            if (count > 0)
+            {
+                ref var current = ref destination[count - 1];
+                if (next.Min <= current.Max ||
+                    (current.Max != long.MaxValue && next.Min == current.Max + 1))
+                {
+                    if (next.Max > current.Max)
+                        current = new Range(current.Min, next.Max);
+                    continue;
+                }
+            }
+
+            destination[count++] = next;
         }
 
-        result.Add(current);
-        return result;
+        return count;
     }
 
     private static Instruction ParseInstruction(ReadOnlySpan<char> line)
@@ -182,12 +216,6 @@ public partial class Day11 : DayBase
 
         var subtractFromOperand = parts[2] != "acc";
         var operand = long.Parse(subtractFromOperand ? parts[2] : parts[4]);
-
-        if (subtractFromOperand && (parts[3] != "-" || parts[4] != "acc"))
-            throw new InvalidOperationException("Unexpected instruction");
-
-        if (!subtractFromOperand && parts[3] != "+")
-            throw new InvalidOperationException("Unexpected instruction");
 
         char? condition = null;
         long threshold = 0;
@@ -209,21 +237,41 @@ public partial class Day11 : DayBase
         foreach (var line in Input.AsSpan().EnumerateLines())
             instructions.Add(ParseInstruction(line));
 
-        var possible = new List<Range> { new(2026, 2026) };
+        var pool = ArrayPool<Range>.Shared;
+        var current = pool.Rent(100_000);
+        var skipped = pool.Rent(100_000);
+        var executed = pool.Rent(100_000);
 
-        for (var i = instructions.Count - 1; i >= 0; i--)
+        try
         {
-            var previous = new List<Range>();
+            current[0] = new Range(2026, 2026);
+            var count = 1;
 
-            foreach (var range in possible)
-                instructions[i].AddPredecessors(range, previous);
+            for (var i = instructions.Count - 1; i >= 0; i--)
+            {
+                var instruction = instructions[i];
+                instruction.AddPredecessors(
+                    current.AsSpan(0, count), skipped, executed, out var s, out var e);
 
-            possible = Merge(previous);
+                count = MergeRuns(
+                    skipped.AsSpan(0, s),
+                    executed.AsSpan(0, e),
+                    secondDescending: instruction.SubtractFromOperand,
+                    current);
+            }
 
-            // Console.WriteLine($"{i}: {possible.Count} ranges");
+            long total = 0;
+            foreach (var range in current.AsSpan(0, count))
+                total += range.Max - range.Min + 1;
+
+            return total.ToString();
         }
-
-        return possible.Sum(r => r.Max - r.Min + 1).ToString();
+        finally
+        {
+            pool.Return(current);
+            pool.Return(skipped);
+            pool.Return(executed);
+        }
     }
 
     private readonly record struct Range(long Min, long Max);
